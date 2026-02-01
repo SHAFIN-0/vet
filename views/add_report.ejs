@@ -1,0 +1,29 @@
+<%- include('layout/header') %>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6 card shadow p-4">
+            <h3 class="mb-4">Report Stray Animal</h3>
+            <form action="/add" method="POST" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label class="form-label">Animal Type</label>
+                    <input type="text" name="animalType" class="form-control" placeholder="e.g. Dog, Cat, Bird" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Location</label>
+                    <input type="text" name="location" class="form-control" placeholder="Street or Landmark" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Condition</label>
+                    <input type="text" name="condition" class="form-control" placeholder="e.g. Limping, Skin infection" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Animal Photo</label>
+                    <input type="file" name="image" class="form-control" required>
+                </div>
+                <input type="hidden" name="reporter" value="<%= user.name %>">
+                <button type="submit" class="btn btn-danger w-100">Submit Report</button>
+            </form>
+        </div>
+    </div>
+</div>
+<%- include('layout/footer') %>
